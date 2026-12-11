@@ -1,0 +1,18 @@
+{
+  "name": "medikan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "アニメ・ラノベ・マンガの看板管理",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "hono": "^4.6.14"
+  }
+}

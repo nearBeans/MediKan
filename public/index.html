@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MediKan — アニメ・ラノベ・マンガ管理</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">MediKan</span>
+      <span class="brand-sub">アニメ・ラノベ・マンガ</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="種類">
+      <button class="tab" role="tab" data-type="anime">アニメ</button>
+      <button class="tab" role="tab" data-type="novel">ラノベ</button>
+      <button class="tab" role="tab" data-type="manga">マンガ</button>
+    </div>
+    <div class="topbar-actions">
+      <button id="token-button" class="ghost" type="button" title="書き込みトークンを設定">トークン</button>
+      <button id="add-button" class="primary" type="button">＋ 追加</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="board" class="board" aria-live="polite"></div>
+    <p id="empty-hint" class="empty-hint" hidden>まだアイテムがありません。「＋ 追加」から登録してください。</p>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <dialog id="item-dialog" class="modal">
+    <form id="item-form" method="dialog">
+      <h2 id="item-dialog-title">アイテムを追加</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>種類</span>
+          <select name="type" id="field-type" required>
+            <option value="anime">アニメ</option>
+            <option value="novel">ラノベ</option>
+            <option value="manga">マンガ</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>ステータス</span>
+          <select name="status" id="field-status" required>
+            <option value="plan">積み</option>
+            <option value="progress">進行中</option>
+            <option value="done">完了</option>
+            <option value="dropped">中断</option>
+          </select>
+        </label>
+        <label class="field wide">
+          <span>タイトル</span>
+          <input name="title" id="field-title" maxlength="200" required autocomplete="off">
+        </label>
+        <label class="field">
+          <span>進捗</span>
+          <input name="progress" id="field-progress" type="number" min="0" step="1" value="0">
+        </label>
+        <label class="field">
+          <span>総数（空欄可）</span>
+          <input name="total" id="field-total" type="number" min="0" step="1" placeholder="例: 12">
+        </label>
+        <label class="field">
+          <span>評価</span>
+          <select name="rating" id="field-rating">
+            <option value="">なし</option>
+            <option value="1">★1</option>
+            <option value="2">★2</option>
+            <option value="3">★3</option>
+            <option value="4">★4</option>
+            <option value="5">★5</option>
+          </select>
+        </label>
+        <label class="field wide">
+          <span>表紙URL（空欄可）</span>
+          <input name="cover_url" id="field-cover" type="url" placeholder="https://...">
+        </label>
+        <label class="field wide">
+          <span>メモ</span>
+          <textarea name="note" id="field-note" rows="3" maxlength="5000"></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="delete-button" class="danger" hidden>削除</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-button" class="ghost">キャンセル</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="token-dialog" class="modal small">
+    <form id="token-form" method="dialog">
+      <h2>書き込みトークン</h2>
+      <p class="hint">追加・編集・削除・移動には ADMIN_TOKEN が必要です。この端末の localStorage に保存されます。</p>
+      <label class="field wide">
+        <span>トークン</span>
+        <input name="token" id="token-input" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN">
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="token-cancel" class="ghost">閉じる</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

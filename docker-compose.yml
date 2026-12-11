@@ -1,0 +1,14 @@
+services:
+  medikan:
+    build: .
+    container_name: medikan
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./data:/app/data
+    environment:
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+      DB_PATH: /app/data/medikan.db
+      EMBED_ALLOWED_ORIGINS: "${EMBED_ALLOWED_ORIGINS:-*}"
+      PORT: "8787"
